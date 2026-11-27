@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-15",
+  "seed_lambda": 5.331216334942586,
+  "seed_rho_B": 0.5605605059077818,
+  "seed_residual": 0.0,
+  "checks": [
+    {
+      "T": 5.0,
+      "Lambda": 2.8018483550214177,
+      "log_slope": 0.14152603905131228,
+      "H_error": 1.113331649094107e-12,
+      "kato_error": 8.290590436388356e-14,
+      "fd_error": 6.821482267937995e-11,
+      "eigen_residual": 3.294225035141659e-15
+    },
+    {
+      "T": 10.0,
+      "Lambda": 5.331216334943084,
+      "log_slope": 0.11456890936340644,
+      "H_error": 2.716715741257758e-13,
+      "kato_error": 1.7388868123191514e-14,
+      "fd_error": 4.0418365876426776e-10,
+      "eigen_residual": 9.600787727844047e-16
+    },
+    {
+      "T": 20.0,
+      "Lambda": 4.411928319634185,
+      "log_slope": -0.2717359193696479,
+      "H_error": 1.6775469902086115e-13,
+      "kato_error": 3.2862601528904634e-14,
+      "fd_error": 1.5743349957020314e-09,
+      "eigen_residual": 3.5235435864347575e-15
+    }
+  ],
+  "scope": "Fresh seed and three baseline checkpoints only; full six-curve continuation not rerun."
+}

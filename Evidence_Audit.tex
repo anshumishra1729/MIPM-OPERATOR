@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,array,microtype,fancyhdr,enumitem,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!40!black,linkcolor=black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\tabcolsep}{4pt}\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Anshu Mishra: supporting evidence audit}\fancyhead[R]{\small 15 November 2026}\fancyfoot[C]{\thepage}
+\newcommand{\Lam}{\Lambda}\newcommand{\id}{\mathrm{Id}}
+\begin{document}
+\begin{center}{\Large\bfseries Mid-Thesis Report: Evidence and Claims Audit}\\[5pt]
+\textbf{Separate working document; not part of the submitted report}\end{center}
+\section*{1. Scope, evidence and the correction to earlier assessments}
+This audit supports the five-page progress report prepared on 15 November 2026. It uses the available project files, visible research conversations and quoted reviewer feedback. It does not establish that every conversation or local Overleaf revision from the preceding four months has been retrieved. Dates below are document or file dates, not proof of when the student independently completed a derivation. No assessment of mathematical independence is inferred from possession of generated documents.
+
+\textbf{Material correction.} Earlier responses and the 10 November spectral draft described full-curve reconstruction as outstanding because they relied on the 3 November notebook and the small thermal-sensitivity package. The recovered \texttt{Salmon\_TPC\_Operator\_Project.zip}, its standalone report and \texttt{k1.pdf} contain a separate six-curve continuation experiment, including code, logs and numerical tables. The current report credits this documented computation. Original R execution, empirical validation, seasonal simulations and continuum convergence remain unverified. These are different claims.
+
+\begin{longtable}{p{.25\linewidth}p{.22\linewidth}p{.46\linewidth}}
+\toprule Source / version & Locations reviewed & Role and reliability\\\midrule\endhead
+\texttt{MS\_Thesis(2).pdf}, dated 3 Nov 2026; 28 PDF pages & Printed pp.5--11, 13--23; Assumption 3.4, Lemmas 3.5--3.7, Theorem 3.8, Proposition 3.10 & Primary notebook: conditional proofs, local parameter sensitivity, deterministic renewal, meeting notes. Chapter 4 is empty; Ch.6 contains a stale promise of temperature-wide validation absent from that version.\\
+\texttt{Paper for MEE(2).pdf}, 40 pages, undated & pp.7--19 equations and methods; pp.21--30 results/discussion & Primary biological source, successfully read in full. Already models seasonal regimes and reports numerical unimodality. No publication date or DOI assigned.\\
+\texttt{k1.pdf}, version 2, dated 10 Oct 2026; 19 pages & Sections 5--8, especially 8.4--8.5; appendices A--B & Contains six-curve continuation results absent from the later notebook. Full contents retrieved across read windows. Its presence overturns the inference that only local tests exist.\\
+\texttt{Salmon\_TPC\_}\newline\texttt{Operator\_Project.zip}, 10 Oct archive & \texttt{model.py}; \texttt{run\_validation.py}; README; source manifest; results CSV/JSON; case logs & Direct computational evidence. Six curves, 121 points each; both reference and continuation routes inspected. All-row error aggregate recalculated; selected baseline computations rerun.\\
+\texttt{MIPM\_Thermal\_}\newline\texttt{Sensitivity.zip}; extracted \texttt{thermal\_tpc} & \texttt{daily}, \texttt{annual}, \texttt{evaluate}; curve/check CSV; \texttt{summary.json} & Separate baseline sweep with growth/survival derivative decomposition. Does not contain the six-curve continuation algorithm.\\
+Euler--Lotka Overleaf section, 26 Oct; research brief & Exact operator series; separate deterministic idealisation; warming proposal & Clarifies the connection to Amarasekare--Coutinho and explicitly limits nonautonomous conclusions. Brief's pending-TPC statement is superseded for translated constant-temperature comparison.\\
+Spectral thermal draft, 10 Nov & CT1--CT5, ST1--ST6; numerical-status sections & Later conditional regularity, second-order, phase and optimum-shift arguments. Not proof of original novelty or completed seasonal computation. Its inaccessible-paper statement is superseded by the new PDF.\\
+PI discussion note, 6 Oct; visible conversations & Opening status and framework; notebook meeting record dated 11 Sept; reviewer time-step comment & Establishes intended questions. Not a complete meeting transcript. Exact verbal scope of Samraat's publication suggestion remains provisional.\\\bottomrule
+\end{longtable}
+\newpage
+\section*{2. Claim-by-claim status and closing evidence}
+\begin{longtable}{p{.20\linewidth}p{.24\linewidth}p{.23\linewidth}p{.26\linewidth}}
+\toprule Claim & Evidence / status & Missing verification & Next useful action\\\midrule\endhead
+Daily boundedness and compactness & Notebook Lemma 3.5. Proved under continuous-kernel and finite-rank assumptions. & Gaussian width must be continuous and bounded away from zero on compact parameter sets. & Check actual fixed-width kernel maps into $C(\Omega^2)$.\\
+Annual compactness and Perron structure & Notebook Lemmas 3.6--3.7, Thm.3.8. Conditional proof; product already constructed. & Positivity alone is insufficient; truncated zero-survival rules can violate strict hypotheses. & State exact admissible temperature interval and positive survival assumptions.\\
+Rank-one scalar reduction & Notebook Prop.3.10; archive \texttt{seed}, \texttt{implicit}. Conditional theorem and implemented finite-matrix root. & Exact recruitment and census conventions; behavior near $\rho(B)$. & Preserve residual checks; clarify one-event/calendar assumptions with team.\\
+Euler--Lotka interpretation & Notebook \S3.4--3.5; October connection note. Exact operator series proved conditionally. & Its weights are not automatically deterministic survivorship times fertility. & Keep exact stochastic series separate from deterministic approximation.\\
+First-event approximation bound & Notebook eq.(3.24); \texttt{k1} eq.(24). Conditional elementary bound. & Finite tail sum at first-event rate and correct spawning schedule. No numerical accuracy check recovered. & Verify tail assumptions before using as a simplified TPC.\\
+Kato first derivative & Notebook \S5.1; thermal source; continuation code. Conditional theory, numerical checks. & Operator-norm regularity and continuum spectral convergence. & Document $p_T=G_TS+GS_T$ and parameter-independent grid.\\
+Local $a_0,z_0$ sensitivity & Notebook Ch.6, \texttt{k1} \S8.1, tables and figures. Numerically reported. & Original local-sensitivity source not rerun for this report. & Retain as documented prior evidence, not a fresh execution.\\
+Six constant-temperature TPCs & Archive \texttt{results/tpc.csv}: 726 rows; direct and continued values. Numerically supported. & Original R result comparison; fixed-width grid error; biological uncertainty. & Run original R/exported output using matching annual units.\\
+Thermal growth/survival decomposition & \texttt{thermal\_tpc.py}, \texttt{summary.json}. Finite-model support. & Interpretation outside tested scenario. & Check the two pathways at several temperatures and scales.\\
+Second-order sensitivity & 10 Nov draft CT3, ST2. Derived under $C^2$ hypotheses. & Actual thermal second derivatives and numerical validation; no universal sign. & Implement one second-order check before claiming curvature conclusions.\\
+Seasonal response / optimum shift & Draft ST2--ST5. Conditional formulas. & No executed calibrated seasonal result identified. & Zero-amplitude test, daily-order test, then amplitude/phase experiment.\\
+Global unimodality & Numerical sampled curves; counterexample in CT5. Not proved for MIPM. & Global sign/curvature argument or certified computation. & Report numerical peak candidates only.\\
+Warming across years & Euler--Lotka note and draft. Formulated only. & Simulation, spectral-gap assumptions, any tracking bound. & Compare ordered products with frozen-year rates after seasonal validation.\\
+Publication novelty / speedup & No conclusive evidence. & Targeted priority review; interpretable model-specific result; benchmark. & Do not equate tiny algorithm discrepancy with publishability.\\\bottomrule
+\end{longtable}
+\newpage
+\section*{3. Mathematical and biological consistency checks}
+\textbf{State space and dual.} $C(\Omega)$ with the sup norm supports the interior-based strong-positivity argument. Do not reuse this argument verbatim in $L^1$, whose positive cone has empty norm interior. The left eigenobject is a functional/measure, not automatically an $L^2$ function. Quadrature matrices approximate an infinite-dimensional model but finite-matrix agreement alone is not a convergence theorem.
+
+\textbf{Scalar domain.} The resolvent characterization is valid off $\sigma(B)$; its unique positive reproductive root is sought on $(\rho(B),\infty)$. Existence of this root uses positive recruitment and the positive Perron-pole residue. The threshold $H(1)$ is used only when $\rho(B)<1$. Calendar spawning, maturity-triggered reproduction and repeated individual reproduction are distinct assumptions.
+
+\textbf{Deterministic reduction.} The notebook's deterministic growth trajectory is a separate idealisation. Weak convergence of Gaussian kernels to a delta distribution does not establish operator-norm convergence on $C(\Omega)$ or convergence of Perron roots. The first-event estimate $r_1=\log(w_0)/a_0$ obeys
+\[
+0\leq r-r_1\leq \frac{\log(1+\delta)}{a_0},\qquad
+\delta=\sum_{j>0}w_j e^{-r_1a_j}<\infty,
+\]
+when all later ages are at least $a_0>0$ and the full renewal root exists. This is not a validated approximation for the full stochastic MIPM.
+
+\textbf{Regularity and second order.} A continuous strictly positive Gaussian width on a compact domain is bounded below, but positivity without continuity is insufficient. Smooth thermal means, widths and hazards must give norm derivatives. Fixed hard maturity thresholds define bounded functionals; moving sharp thresholds require separate norm-differentiability analysis. The reduced resolvent in the draft uses $(\Lam\id-A)^{-1}$ on the complementary spectral space, fixing the sign of the second-order formula. A $C^2$ expansion has remainder $o(\varepsilon^2)$; an $O(\varepsilon^3)$ assertion needs stronger control.
+
+\textbf{Source-convention reconciliation (essential blockers).}
+\begin{enumerate}
+\item \emph{Growth sign.} Supplied manuscript p.9 prints a negative thermal exponent; inspected \texttt{MIPM\_functions.R} uses a positive one. The report's computations follow the code and do not silently correct the manuscript. Confirm the intended formula.
+\item \emph{Coordinates and widths.} Manuscript p.10 describes growth in mass/arithmetic bins; R evaluates a Gaussian in log mass. Table 1 lists egg SD $0.04$ while code uses log SD $0.2$. Variance versus SD is a possible explanation, not a verified resolution. The code's location $\log(0.125)$ gives an untruncated lognormal median of $0.125$ g, not exactly its arithmetic mean.
+\item \emph{Thermal offsets.} Growth uses 273 and mortality 273.15. These conventions were retained to match the inspected code, not endorsed as an optimal biological specification.
+\item \emph{Annual units.} The source wrapper builds 70 years and removes 40. In a repeated annual environment $\rho(A^{30})=\rho(A)^{30}$; annual log growth is the multi-year logarithm divided by 30. Repetition does not require a burn-in for a direct annual eigensolve.
+\item \emph{Ordered multiplication.} Chronological daily column-state projection is $K_L\cdots K_1$. Source \texttt{create\_P\_month} builds a chronological list and uses left-to-right \texttt{Reduce("\%*\%",P\_day)}. Verify against sequential daily projection. Constant-temperature $AB/BA$ spectral equality cannot justify seasonal reversal.
+\item \emph{Scenario labels.} The six-curve archive uses mortality factors $0.75,1$. The manuscript additionally describes a 25\% mortality increase. Do not present every archived scenario as an exact reproduction of every manuscript figure.
+\item \emph{Seasonal path.} Source seasonal amplitude depends on mean temperature. Its curve derivative is $d\widetilde\Lam/d\bar T=\Lam_{\bar T}+a'(\bar T)\Lam_a$ at fixed phase, rather than just $\Lam_{\bar T}$. Fixed-amplitude experiments are a controlled extension.
+\end{enumerate}
+\textbf{Timing and time-step feedback.} The reviewer explicitly described a day as an application-dependent choice. The report accordingly introduces $\Delta t$ and period $\tau$. A weekly composition of daily transitions is exact for that daily model; a kernel at mean weekly temperature is generally a different approximation. Shifting the full annual calendar preserves nonzero spectrum; shifting temperature relative to reproduction can change growth. Noncommutativity is not necessary for every timing effect, and unequal daily weights do not ensure a nonzero first sinusoidal harmonic.
+\newpage
+\section*{4. Numerical provenance and execution record}
+\textbf{Source reference.} Both Python packages identify repository \url{https://github.com/oliviamorris/MIPM}, commit \texttt{c1ac0ff897657ab9430be492b276bfa24b318af1}. The continuation archive's \texttt{source\_manifest.json} records source-file SHA-256 hashes and explicitly sets \texttt{original\_R\_executed=false}. The finite-grid reference independently evaluates the developmental-age growth formula and unsimplified mortality expression, but shares the parameter values, grid and recruitment vectors. This is algorithmic separation, not independent biological evidence.
+
+\textbf{Stored full experiment.} Six curves, $N=300$, 121 temperature points per curve on $[0,30]^\circ$C; growth factors $0.5,0.75,1$ and mortality factors $0.75,1$. The DOP853 continuation integrates $\log\Lam$ from a scalar root at $10^\circ$C, with fine relative tolerance $10^{-10}$ and comparison tolerance $10^{-7}$. The source code does not feed reference annual eigenvalues back into the continuation. The root seed diagonalizes the survival-only $B$ for its bracket. Existing case logs and CSV/JSON outputs were inspected; the full six-curve calculation was not rerun for this report.
+
+\textbf{Recalculated from saved rows.} There are 726 comparison rows. Recomputing $\max|\Lam_{\rm op}/\Lam_{\rm ref}-1|$ gives $1.9233382997363435\times10^{-8}$. The archive reports maximum absolute daily-rate discrepancy $5.26942004995204\times10^{-11}$. Its 42 checkpoint diagnostics report maximum renewal residual $5.86\times10^{-7}$ and eigen-residual $5.38\times10^{-9}$; these larger residuals should not be hidden behind the small curve discrepancy. They are floating-point checks, not certified error bounds.
+
+\textbf{Fresh checks executed on 15 November.} The existing \texttt{Model.reference}, \texttt{Model.implicit} and \texttt{seed} were run for the baseline. The seed gives $\Lam=5.331216334942586$, $\rho(B)=0.5605605059077818$, and a floating-point scalar residual of zero. At each checkpoint the direct reference root was supplied to the derivative diagnostic; this checks the identity at that point and is \emph{not} an independent rerun of the continuation.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$T$ ($^\circ$C)&$\Lam_{\rm ref}$&$|H-1|$&Implicit--Kato log slope&Log-slope FD error\\\midrule
+5&2.8018483550&$1.11\times10^{-12}$&$8.29\times10^{-14}$&$6.82\times10^{-11}$\\
+10&5.3312163349&$2.72\times10^{-13}$&$1.74\times10^{-14}$&$4.04\times10^{-10}$\\
+20&4.4119283196&$1.68\times10^{-13}$&$3.29\times10^{-14}$&$1.57\times10^{-9}$\\\bottomrule
+\end{tabular}\end{center}
+The centered-difference temperature step was $0.001^\circ$C. The largest normalized eigen-residual among these checks was $3.53\times10^{-15}$. The independent thermal-sensitivity archive provides the reported growth/survival split; those particular pathway values were read from its saved summary, not recomputed in the checkpoint run.
+
+\textbf{Figure provenance.} Report Figure 1 is newly typeset from the recovered \texttt{results/tpc.csv}; no values were interpolated from the published manuscript image. Lines connect the saved continuation samples; reference circles are thinned for legibility. The same rows are included with the report source for traceability.
+
+\section*{5. Remaining evidence and recommended review}
+Before stronger claims, obtain: (i) an agreed parameter/convention sheet; (ii) original R outputs or an executed original workflow; (iii) fixed-width grid and domain studies; (iv) seasonal product checks, daily sensitivity weights and amplitude-response residuals; and (v) explicit baseline sign hypotheses for any optimum or unimodality theorem. Warming and a tracking bound are subsequent tasks. Student ownership should be assessed separately by an independent derivation of $p_T$, explanation of the rank-one root and execution of a documented test.
+
+Bibliographic metadata in the report was checked against publisher, author-institution or arXiv records on 15 November 2026, supplemented by the directly inspected Morris manuscript. Kato is cited as the verified 1995 reprint rather than attaching that edition's DOI to an unexplained 1976 entry. Zhang is cited as the 2016 arXiv preprint. The Morris manuscript has no invented journal, year or DOI. This is bibliographic verification and targeted relevance checking, not a comprehensive literature priority review. Full independent supervisory verification of the draft proofs and the student's understanding remains necessary.
+\end{document}

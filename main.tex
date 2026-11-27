@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,graphicx,booktabs,microtype,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!40!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem,titlesec}
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Anshu Mishra}\fancyhead[R]{\small Mid-Thesis Research Progress Report}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\Lam}{\Lambda}\newcommand{\id}{\mathrm{Id}}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[proposition]{Assumption}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries An Operator-Theoretic Investigation of\\[3pt]
+Temperature-Dependent Structured Population Dynamics}\par
+\vspace{6pt}
+{\large Mid-Thesis Research Progress Report}\par
+\textbf{Anshu Mishra}\\
+MS Thesis, IISER Berhampur\\
+Supervisors: Samraat Pawar and Olivia Morris\\
+Research collaboration: Priyanga Amarasekare\\
+15 November 2026
+\end{center}
+\begin{abstract}\noindent
+This thesis studies the Metabolic Integral Projection Model as a family of positive operators on a Banach space of size densities. Under stated continuity and strict positivity hypotheses, the annual operator is compact and has a simple dominant eigenvalue governing asymptotic population growth. A single separable recruitment event gives a rank-one decomposition and an exact scalar resolvent equation, admitting an Euler--Lotka-type series. Differentiation of this equation is related to Kato eigenvalue sensitivity and used to reconstruct constant-temperature growth curves. Archived computations support agreement between continuation and direct matrix spectral calculations at a fixed discretisation. Conditional seasonal response and optimum-shift formulas extend the analytical framework. The remaining work concerns approximation of the continuous operator, reconciliation with the source implementation, and model-specific consequences of seasonal forcing.
+\end{abstract}
+\section{Introduction and Biological Motivation}
+The Metabolic Integral Projection Model (MIPM) of Morris and colleagues describes population change through temperature-dependent growth, survival and reproduction \citep{morris}. In its Atlantic salmon application, the state variable is a body-mass distribution and reproduction occurs on an annual schedule. Although vital rates act on individuals, the population growth rate depends on their composition over the life cycle. This motivates studying the spectrum of the annual projection operator.
+
+The mathematical problem is to justify the dominant growth multiplier and obtain a tractable characterization of its temperature dependence. The source study already investigates constant and seasonal temperatures numerically. This thesis develops a complementary operator formulation: compactness and positivity provide a spectral foundation, separable recruitment permits a renewal reduction, and perturbation theory identifies how demographic changes affect growth. These are applications of established theory; novelty is not inferred merely from the operator notation.
+\section{Research Objectives}
+The central questions are: (i) under what hypotheses does the annual operator possess a simple dominant eigenvalue; (ii) can its eigenvalue problem be reduced to a scalar equation while retaining stochastic growth; (iii) can differentiation of that equation recover the temperature-dependent growth curve; and (iv) how do seasonal timing and amplitude affect the annual multiplier? The report distinguishes conditional operator results, numerical evidence for a finite approximation, and questions still open for this model.
+\newpage
+\section{Mathematical Framework and Methodology}
+Let $\Omega=[m_0,m_A]$, with $m_0=0.03$ g and $m_A=20{,}000$ g, and set
+\[
+X=C(\Omega;\mathbb R),\qquad \|f\|_\infty=\max_{x\in\Omega}|f(x)|,
+\qquad X_+=\{f\in X:f\geq0\}.
+\]
+A state $f\in X_+$ has abundance $N(f)=\int_\Omega f(x)\,dx$. For day $d$, define $K_d=P_d+F_d\in\mathcal L(X)$ by
+\begin{equation}\label{eq:daily}
+(P_df)(y)=\int_\Omega p_d(y,x)f(x)\,dx,\quad
+p_d(y,x)=G_d(y\mid x)S_d(x),\quad F_df=D_d\ell_d(f),
+\end{equation}
+where $G_d$ is a growth density, $S_d$ survival, $D_d$ an offspring profile, and $\ell_d(f)=\int_\Omega R_d(x)f(x)\,dx$. The factor acting first is written on the right. Empty products below mean $\id$.
+\begin{assumption}\label{ass:positive}
+For each $d$, $p_d\in C(\Omega^2)$ is strictly positive, $D_d\in X_+$, and $R_d\in L^\infty(\Omega)$ is nonnegative. On nonspawning days $F_d=0$.
+\end{assumption}
+This permits discontinuity at a fixed reproductive maturity threshold. Strict positivity of $p_d$ is a sufficient hypothesis; a merely nonnegative kernel requires separate irreducibility arguments.
+\begin{proposition}\label{prop:compact}
+Under Assumption~\ref{ass:positive}, each $K_d$ is bounded, compact and strongly positive. The annual operator $A=K_L\cdots K_1$, $L=365$, has these properties.
+\end{proposition}
+\begin{proof}
+The bound $\|P_d\|\leq |\Omega|\|p_d\|_\infty$ and uniform continuity of $p_d$ imply that $P_d$ maps the unit ball to a bounded equicontinuous set. Arzel\`a--Ascoli gives compactness. Since $\ell_d\in X^*$, $F_d$ is bounded with rank at most one. For $0\ne f\in X_+$, strict positivity gives $\min_y(P_df)(y)>0$, hence $K_df\in\operatorname{int}X_+$. Compactness and strong positivity persist under this finite composition.
+\end{proof}
+\begin{proposition}[Annual spectral structure]\label{prop:spectral}
+Under Assumption~\ref{ass:positive}, $\Lam=\rho(A)>0$ is algebraically simple and strictly dominates all other spectral values in modulus. There are $w\in\operatorname{int}X_+$ and a strictly positive $\nu\in X^*$ with $Aw=\Lam w$, $A^*\nu=\Lam\nu$, and $\nu(w)=1$. Moreover,
+\begin{equation}\label{eq:asymptotic}
+\|\Lam^{-n}A^n-w\otimes\nu\|_{\mathcal L(X)}\longrightarrow0.
+\end{equation}
+\end{proposition}
+\begin{proof}[Justification]
+The strongly positive compact-operator form of the Krein--Rutman theorem gives the spectral conclusions \citep{zhang}. On the complementary spectral subspace the radius of $A/\Lam$ is strictly less than one, which gives \eqref{eq:asymptotic}.
+\end{proof}
+Thus $\Lam<1$ implies extinction in this linear model; $\Lam>1$ implies asymptotic growth for every nonzero $f\in X_+$. The eigenfunctional is an element of the measure dual $X^*$, not an assumed $L^2$ function. The use of $C(\Omega)$ also supplies a cone with nonempty interior, unlike the usual positive cone in nonatomic $L^1$.
+\newpage
+\section{Research Progress and Principal Results}
+\textbf{Rank-one reduction.} The notebook establishes the preceding conditional foundations and the following reduction. Suppose exactly one spawning day $s$ has $D_s\ne0$ and $\ell_s\ne0$. Expansion of the annual product yields
+\begin{equation}\label{eq:rank}
+A=B+u\otimes\psi,\quad B=P_L\cdots P_1,\quad
+u=P_L\cdots P_{s+1}D_s,\quad
+\psi=\ell_sP_{s-1}\cdots P_1.
+\end{equation}
+Here $u\in X_+$ and $\psi\in X^*_+$ are nonzero.
+\begin{proposition}[Scalar characteristic equation]\label{prop:scalar}
+Under Assumption~\ref{ass:positive} and the preceding recruitment hypothesis, $\Lam=\rho(A)$ is the unique real $\lambda>\rho(B)$ satisfying
+\begin{equation}\label{eq:renewal}
+H(\lambda):=\psi((\lambda\id-B)^{-1}u)=1,
+\qquad H(\lambda)=\sum_{j=0}^\infty\frac{\psi(B^ju)}{\lambda^{j+1}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $R_\lambda=(\lambda\id-B)^{-1}$. The equation $Af=\lambda f$ is equivalent to $f=R_\lambda u\psi(f)$, so a nonzero solution requires and, conversely, is generated by $H(\lambda)=1$. The Neumann series gives the displayed expansion. Since $B$ is strongly positive and compact, its simple Perron pole has positive residue when paired with $u$ and $\psi$. Hence $H(\lambda)\to\infty$ as $\lambda\downarrow\rho(B)$. Also $H(\lambda)\to0$ as $\lambda\to\infty$ and $H'(\lambda)=-\psi(R_\lambda^2u)<0$. The unique root generates a strictly positive eigenvector and is therefore the Perron root of $A$.
+\end{proof}
+\begin{corollary}[Threshold criterion]
+If additionally $\rho(B)<1$, then $\Lam\gtreqless1$ if and only if $H(1)\gtreqless1$.
+\end{corollary}
+The coefficients $\psi(B^ju)$ count reproductive contributions after successive survival--growth cycles. Equation~\eqref{eq:renewal} is therefore an exact Euler--Lotka-type representation \citep{diekmann}, rather than an elementary closed form. A deterministic-growth approximation developed separately in the notes is not established as an operator-norm limit of this model.
+
+\textbf{Differentiation of the spectral problem.} Let $\theta\mapsto A(\theta)$ be continuously differentiable in operator norm on an open parameter interval, with the simple eigenvalue of Proposition~\ref{prop:spectral}. Differentiating $Aw=\Lam w$ and applying $\nu$ gives the Kato formula \citep{kato,greenbaum}
+\begin{equation}\label{eq:kato}
+\Lam_\theta=\nu(A_\theta w),\qquad
+A_\theta=\sum_{d=1}^L K_L\cdots K_{d+1}(K_d)_\theta K_{d-1}\cdots K_1.
+\end{equation}
+For $C^1$ families $B,u,\psi$, the same derivative follows from $H(\Lam(\theta),\theta)=1$:
+\begin{equation}\label{eq:implicit}
+\Lam_\theta=-\frac{H_\theta}{H_\lambda},\qquad
+H_\theta=\psi_\theta(R_\lambda u)+\psi(R_\lambda B_\theta R_\lambda u+R_\lambda u_\theta).
+\end{equation}
+All partial derivatives in \eqref{eq:implicit} hold $\lambda$ fixed. This identity supplies the connection between operator perturbation theory and the scalar continuation implemented numerically.
+\newpage
+\textbf{Thermal derivatives and curve reconstruction.} For a Gaussian growth density of fixed width $\sigma$, mean $\mu(x,T)$ and survival $S(x,T)=e^{-Z(x,T)}$, direct differentiation gives
+\begin{equation}\label{eq:kernelderivative}
+p_T(y,x)=p(y,x)\left[\frac{(y-\mu(x,T))\mu_T(x,T)}{\sigma^2}-Z_T(x,T)\right].
+\end{equation}
+The two terms separate growth and survival effects. If $p(T)\in C^1(I;C(\Omega^2))$ and the recruitment factors are $C^1$, the associated operators are norm differentiable. Perturbing a growth-normalization parameter alone is not the total thermal derivative.
+
+The computation discretises log mass by midpoint quadrature: $(P_h)_{ij}=p_y(y_i,y_j)\omega_j$. Here $f_y(y)=e^yf_m(e^y)$ and $p_y(y',y)=e^{y'}p_m(e^{y'},e^y)$; weights occur once. For a pre-spawning census at constant temperature,
+\[
+A_h=P_h^{364}(P_h+db^\top),\quad B_h=P_h^{365},\quad u_h=P_h^{364}d.
+\]
+A scalar root at $10^\circ$C initializes $\eta_h=\log\Lam_h$. The implemented continuation solves $\eta_h'=-H_T/(\Lam_hH_\lambda)$ by resolvent linear solves. Direct annual eigenvalues are not used to reset the curve. A separate Python evaluation of the source demographic equations supplies the comparison eigenvalues.
+\begin{center}
+\includegraphics[width=.96\linewidth]{figures/tpc_validation.pdf}
+\end{center}
+\vspace{-8pt}
+{\small\textbf{Figure 1.} Six constant-temperature curves from archived computations. Lines: scalar/Kato continuation; circles: direct matrix reference (subsampled for display). Right: relative discrepancy at all 121 temperatures per curve. Both routes use the same 300-cell model; the original R program was not executed.}
+
+Across 726 comparisons on $[0,30]^\circ$C, the maximum relative multiplier discrepancy is $1.92\times10^{-8}$, and the maximum absolute discrepancy in $365^{-1}\log\Lam_h$ is $5.27\times10^{-11}\,\mathrm{day}^{-1}$. At baseline parameters and $10^\circ$C, $\Lam_h\approx5.331216335$ and $\Lam_h'\approx0.610791641$ per $^\circ$C. Saved outputs were reanalysed, and selected scalar-root and derivative checks were rerun; the full continuation was not rerun for this report.
+
+These results support consistency of two algorithms for the finite model. They do not prove convergence to $A$ or global unimodality. The baseline numerical maximum near $15.30^\circ$C and upper threshold near $23.46^\circ$C remain numerical candidates. In particular, the archived choice $\sigma=h$ couples growth variability to mesh width; a fixed-kernel convergence study is still required \citep{griffith}.
+\newpage
+\textbf{Second-order and seasonal developments.} For a $C^2$ operator family, let $Q=\id-w\otimes\nu$ and $\mathcal S=((\Lam\id-A)|_{QX})^{-1}Q$. Standard perturbation theory yields \citep{kato,shyu}
+\begin{equation}\label{eq:second}
+\Lam_{TT}=\nu(A_{TT}w)+2\nu(A_T\mathcal SA_Tw).
+\end{equation}
+This formula has been formulated in the subsequent notes; it supplies no universal curvature sign. For $T_d=\bar T+\varepsilon q_d(\phi)$, put $A_{\rm sea}=K_L(T_L)\cdots K_1(T_1)$ and $\Lam_{\rm sea}=\rho(A_{\rm sea})$. At $\varepsilon=0$, the product rule gives
+\begin{equation}\label{eq:season}
+\partial_\varepsilon\Lam_{\rm sea}=\sum_{d=1}^L c_dq_d,\qquad
+c_d=\nu(K_L\cdots K_{d+1}K_d'K_{d-1}\cdots K_1w).
+\end{equation}
+Consequently, cancellation for every zero-sum profile $q$ occurs exactly when all $c_d$ are equal. If $\Lam_T(T_0)=0$ and $\Lam_{TT}(T_0)<0$, the implicit-function theorem gives a local seasonal optimum branch with
+\begin{equation}\label{eq:shift}
+\left.\frac{d\bar T_*}{d\varepsilon}\right|_0
+=-\frac{\partial_{\bar T\varepsilon}\Lam_{\rm sea}(T_0,0,\phi)}{\Lam_{TT}(T_0)}.
+\end{equation}
+These are conditional specializations of periodic sensitivity theory \citep{caswell}; calibrated seasonal simulations and signs of optimum shifts remain unverified.
+\section{Significance and Potential Original Contributions}
+The mathematical development connects annual spectral growth to a scalar renewal equation and its derivatives while retaining stochastic size transitions. A focused possible contribution is to determine how the weights $c_d$ link spawning-relative thermal phase to growth and optimum shifts. Shifting temperature relative to reproduction differs from shifting the entire annual census: cyclic permutation of all daily factors preserves the nonzero spectrum. Neither the standard spectral results nor seasonal modelling alone constitutes a novelty claim. Global unimodality remains open for the specified model.
+\section{Remaining Work and Future Research Plan}
+Three mathematical and computational tasks take priority. First, reconcile the growth-temperature exponent, mass coordinate, offspring width and boundary conventions with the source model, and compare against original R outputs in annual units. Second, establish approximation evidence at fixed kernel width, including mesh and domain refinement and first- and second-derivative checks. Third, evaluate \eqref{eq:season}--\eqref{eq:shift} for seasonal profiles, testing chronological factor order, the zero-amplitude limit and phase dependence. These tasks precede any claimed biological sign theorem.
+
+For profiles changing between years, the proposed object is $f_n=A_n\cdots A_1f_0$, with finite-horizon growth $\log[N(f_n)/N(f_0)]/(n\tau)$. It is not generally determined by the mean of $\tau^{-1}\log\rho(A_j)$ \citep{amarasekare}. Such non-autonomous analysis remains proposed. The interval $\Delta t$ is a biological modelling choice, with annual period $\tau=L\Delta t$; changing it requires consistent transition laws, rather than merely changing the number of factors.
+\section{Conclusion}
+The work completed so far comprises conditional compactness and spectral arguments, an exact rank-one renewal reduction, analytical sensitivities and finite-dimensional constant-temperature curve reconstruction. The next stage is to turn the seasonal perturbation framework into verified model-specific statements, supported by consistent discretisation and comparison with the original implementation.
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{morris} O. F. Morris, H. B\'{a}r\dh arson, A. Gonz\'{a}lez-Ferreras, R. Lauridsen, G. Woodward, S. Pawar and J. Rosindell. \emph{A Metabolic Integral Projection Model for characterising the thermal niche in structured ectotherm populations}. Undated team-supplied manuscript, 40 pp., supplied as \texttt{Paper for MEE(2).pdf}. Associated code: \url{https://github.com/oliviamorris/MIPM}; inspected commit \texttt{c1ac0ff897657ab9430be492b276bfa24b318af1}. Publication status not asserted.
+\bibitem{zhang} L. Zhang. A generalized Krein--Rutman theorem. arXiv:1606.04377 (2016). \url{https://arxiv.org/abs/1606.04377}.
+\bibitem{kato} T. Kato. \emph{Perturbation Theory for Linear Operators}. Springer, Classics in Mathematics, 1995 reprint of the second edition. \href{https://doi.org/10.1007/978-3-642-66282-9}{doi:10.1007/978-3-642-66282-9}.
+\bibitem{greenbaum} A. Greenbaum, R.-C. Li and M. L. Overton. First-order perturbation theory for eigenvalues and eigenvectors. \emph{SIAM Review} 62(2) (2020), 463--482. \href{https://doi.org/10.1137/19M124784X}{doi:10.1137/19M124784X}.
+\bibitem{diekmann} O. Diekmann, M. Gyllenberg, J. A. J. Metz and H. R. Thieme. On the formulation and analysis of general deterministic structured population models. I. Linear theory. \emph{Journal of Mathematical Biology} 36 (1998), 349--388. \href{https://doi.org/10.1007/s002850050104}{doi:10.1007/s002850050104}.
+\bibitem{caswell} H. Caswell and E. Shyu. Sensitivity analysis of periodic matrix population models. \emph{Theoretical Population Biology} 82(4) (2012), 329--339. \href{https://doi.org/10.1016/j.tpb.2012.03.008}{doi:10.1016/j.tpb.2012.03.008}.
+\bibitem{shyu} E. Shyu and H. Caswell. Calculating second derivatives of population growth rates for ecology and evolution. \emph{Methods in Ecology and Evolution} 5(5) (2014), 473--482. \href{https://doi.org/10.1111/2041-210X.12179}{doi:10.1111/2041-210X.12179}.
+\bibitem{amarasekare} P. Amarasekare and R. M. Coutinho. The intrinsic growth rate as a predictor of population viability under climate warming. \emph{Journal of Animal Ecology} 82(6) (2013), 1240--1253. \href{https://doi.org/10.1111/1365-2656.12112}{doi:10.1111/1365-2656.12112}.
+\bibitem{griffith} A. B. Griffith. Perturbation approaches for integral projection models. \emph{Oikos} 126(12) (2017), 1675--1686. \href{https://doi.org/10.1111/oik.04458}{doi:10.1111/oik.04458}.
+\end{thebibliography}
+\end{document}
